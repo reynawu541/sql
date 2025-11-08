@@ -205,5 +205,23 @@ Consider, for example, concepts of fariness, inequality, social structures, marg
 
 
 ```
-Your thoughts...
+Qadri’s article highlights a crucial but often invisible truth: databases are not neutral infrastructures. They encode assumptions about the world, and when embedded in state or commercial systems, these assumptions become enforced norms. In the case of Pakistan’s digital identity and family registration database, the system encodes a specific cultural and political definition of what counts as a “family”—a married man as head of household, with women and children linked as dependents. The database does not simply reflect a social order; it actively produces and reinforces it by making alternative family structures illegible. Once encoded in a national database, a value judgment becomes a bureaucratic fact.
+
+Thinking about the data systems I interact with daily such as university systems, health data platforms, banking apps, social media accounts, it becomes clear that each encodes particular worldviews about identity, legitimacy, and belonging. These systems not only store information about me; they also constrain the ways I am allowed to exist within them.
+
+Many systems assume that people’s identities are fixed and singular: one legal name, one gender, one citizenship, one permanent address. These assumptions ignore lived realities such as name changes, migration, non-binary gender identities, or multiple cultural affiliations. For example, university information systems typically require a “legal name,” even if students use chosen names. A system could easily allow both, yet the decision not to reflects a value placed on bureaucratic consistency over personal identity.
+
+Similarly, most healthcare databases in North America still categorize gender as a binary M/F field. The limitation is not technological—databases can store a wide range of values—but ideological. A technical design decision ends up determining who receives care without stigma, whose needs are marked as “exceptions,” and who must repeatedly fight the system to be recognized.
+
+Databases privilege the values of the institution that builds them. In Qadri’s article, the database serves state control: it makes it easier for the government to authenticate citizens, regulate movement, and define eligibility for welfare. In my banking apps, the value system is financial risk management: identity is reduced to credit score, income category, and likelihood of debt. In my grocery store loyalty app, the value system is consumer prediction: I am not a person so much as a cluster of purchasing patterns.
+
+The question is never just what data is collected, but who benefits from its structure. Databases rarely serve all stakeholders equally. In educational platforms like Canvas or Quercus, instructors hold access to student analytics (logins, time spent on pages, assignment submission patterns), while students cannot view how they are profiled. The value system here prioritizes academic surveillance over transparency. A student may be labeled “inactive” or “at risk” based on system-defined thresholds that ignore context like disability, caregiving responsibilities, or inconsistent internet access.
+
+One of the strongest points in Qadri’s article is that what a database excludes becomes socially devalued. In my day-to-day life, many systems treat household structure as if it were universal: one billing address, one emergency contact, one guardian. For children with shared custody, for adults in multi-generational or queer communal housing, the database treats their reality as an exception to be manually overridden. The harm is subtle but accumulative: the system tells you your life doesn’t “fit.”
+
+The same logic appears in employment portals requiring a “primary nationality,” or scholarship forms requiring a “mother’s maiden name” (a phrase that assumes heteronormative family structure, marriage, and name change). These fields are not neutral—they carry embedded histories about gender, property, and citizenship.
+
+Much contemporary conversation about ethics in computing focuses on algorithmic fairness, but Qadri’s article reminds us that database fairness is a prerequisite. Before an algorithm discriminates, the database has already defined the categories through which discrimination can occur. A system that only recognizes married heterosexual couples cannot produce an unbiased welfare distribution algorithm, no matter how fair the model is.
+
+In my daily interaction with recommendation systems (Spotify, Netflix, TikTok), the underlying assumption is that identity is stable, predictable, and reducible to patterns of past behavior. There is no space in the data model for people who change, who resist categorization, or who behave differently in different cultural or emotional contexts. The system values consumption legibility, not autonomy or self-exploration.
 ```
