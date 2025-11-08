@@ -108,6 +108,10 @@ Please do not pick the exact same tables that I have already diagrammed. For exa
 
 ***
 
+submission:
+<img src='./images/farmers_market_product_customer_purchases_erd_fixed.png>
+
+
 ## Section 2:
 You can start this section following *session 2*.
 
