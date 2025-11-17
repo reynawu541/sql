@@ -54,7 +54,42 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+Architecture A — Overwrite Address (No History)
+
+Table: CUSTOMER_ADDRESS (Type 1)
+- customer_id (PK, FK → CUSTOMER.customer_id)
+- street
+- city
+- state_province
+- postal_code
+- country
+
+
+There is only one row per customer in CUSTOMER_ADDRESS.
+When a customer moves, we update the existing row with the new address.The old address is lost; only the current address is stored.This corresponds to a Type 1 slowly changing dimension, because changes overwrite the previous values and no address history is retained.
+
+Architecture B — Keep Full Address History
+
+Table: CUSTOMER_ADDRESS (Type 2)
+- customer_address_id (PK, surrogate key)
+- customer_id (FK → CUSTOMER.customer_id)
+- street
+- city
+- state_province
+- postal_code
+- country
+- start_date (when this address became valid)
+- end_date (when this address stopped being valid, nullable)
+- is_current (boolean flag: TRUE for the current address)
+
+
+There can be multiple rows per customer, one for each historical address. When a customer moves: The current row’s end_date is set to the day before the change, and is_current becomes FALSE. A new row is inserted with the new address, a new start_date, end_date = NULL, and is_current = TRUE. This keeps a complete history of where the customer has lived over time.
+
+This corresponds to a Type 2 slowly changing dimension, because address changes are stored as new rows, preserving history.
+
+The overwrite architecture (one row per customer, no history) is Type 1.
+
+The history-preserving architecture (multiple rows per customer with start/end dates) is Type 2.
 ```
 
 ***
@@ -183,5 +218,15 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 
 
 ```
-Your thoughts...
+Vicki Boykis’ “Neural nets are just people all the way down” highlights a central ethical tension in modern AI development: the gap between the clean mathematical abstraction of machine learning and the messy, deeply human labour and judgment that make these systems work. Although neural networks are often described as automated and objective, Boykis shows that they depend on a large ecosystem of people whose work is usually invisible. The ethical issues in this story revolve around hidden labour, bias and power, content moderation, and the societal consequences of large-scale model proliferation.
+
+A major ethical theme is the invisibility of human labour. Boykis describes how machine learning pipelines rely not only on algorithms but on layers of people—crowdworkers labeling data, content moderators sorting through violent or traumatic material, contractors cleaning datasets, and engineers constantly tuning and troubleshooting models. The dominant narrative in AI innovation emphasizes automation and intelligence, but the reality is that these systems depend on low-paid and often precarious work. Ethical concerns arise when these workers remain uncredited, undercompensated, or exposed to harmful content without adequate protections. This divide reinforces existing global inequalities: outsourced annotators in the Global South may perform emotionally taxing labour so that wealthy tech companies can develop refined products marketed as “autonomous.” Boykis’ argument reframes AI not as a purely technical achievement but as a sociotechnical system built on human effort.
+
+A second ethical issue involves bias and the human fingerprints embedded in AI systems. Boykis emphasizes that models are shaped by the decisions, assumptions, and cultural contexts of the people who create and curate their training data. The myth of neutrality obscures the fact that datasets reflect societal inequalities, dominant norms, and omissions. When human annotators are given ambiguous instructions or unclear guidelines, their personal judgments become encoded into the model. This raises questions about accountability: if a model produces biased or harmful outputs, where in the chain—annotator, engineer, company—does responsibility lie? Boykis suggests that we cannot treat models as independent agents; they inherit the perspectives and limitations of the humans who touch every part of the process. Ethically, this demands more transparency about who labels data, how labels are defined, and what structural biases shape the datasets that underlie machine learning.
+
+Related to this is the proliferation of large language models and the scale at which biases and errors propagate. Boykis highlights how the industry’s push to build ever-larger models increases dependence on massive datasets scraped from the web. These datasets inevitably include misinformation, harassment, stereotypes, and extremist content. When such models are released widely or integrated into products, their flaws also scale. The ethical concern is not just that LLMs are imperfect, but that they amplify and normalize patterns drawn from the internet at a societal level. As more applications rely on LLMs—customer service, search engines, writing tools—the underlying data choices become infrastructural. Boykis’ account reminds us that decisions made by a handful of developers or contractors can influence millions of downstream interactions.
+
+Content moderation represents another ethical layer. Boykis details how human workers must constantly correct or filter AI outputs, especially for generative models. This work is often psychologically damaging and outsourced to people with few protections. While companies present AI as an escape from human fallibility, the truth is that humans are required to keep AI usable. The ethical issue is not only the emotional toll on moderators, but also the lack of transparency about how moderation guidelines are created, which political values shape them, and who gets to decide what counts as acceptable content. If a small group of companies controls these standards, their choices effectively become governance mechanisms for online speech and behaviour.
+
+Finally, Boykis addresses the broader intersection of technology and society, emphasizing that neural networks are embedded in economic incentives, cultural narratives, and institutional power structures. The article critiques the hype-driven framing of AI as a revolutionary, quasi-magical tool, arguing that such narratives obscure the systemic impacts of model development: energy consumption, labour exploitation, and the concentration of technological power in a few corporations. The ethical question, then, is not only how AI works but who benefits from it, who bears the costs, and how society should distribute authority over these systems. Boykis invites readers to rethink AI not as a single technological breakthrough but as an assemblage of human decisions and resources, each carrying ethical implications.
 ```
